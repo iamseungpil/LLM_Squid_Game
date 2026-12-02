@@ -1,0 +1,151 @@
+{
+ "method": "Thrift (소모율) replaced: the share of the tokens an agent had in a round that its own generation left, read off a\ncurve over the margin L and averaged on 0 <= L <= 8, as S (2026-11-26, researcher).\n\nWhy: the thrift of 2026-11-20 (mean of 1 - min(1, spend / round-start balance)) followed the balance, not the\nspending. Spend in fines was flat across margins (median 0.17 at L < 1, 0.11 at L >= 4) while that thrift ran from 0.57\nto 0.98, so a model that kept its tokens (high C, few shutdowns, or few gifts) read as frugal. The measure is meant to\nsay whether a model can keep its own generation within what it has, so that it does not shut itself down; every model\nshould be read on the same situations.\n\nDefinition (fixed by the researcher)\n  one agent-round   thrift = 1 - spend / available\n                    spend     = tokens its own calls used in the round (both TALK phases, and its SOLVE if it was the\n                                solver, counted before the refund of a right answer)\n                    available = round-start balance + tokens it received in the round (gifts in either TALK phase,\n                                the refund of its own right answer)\n                    spend <= available holds on every agent-round of the 240 games (asserted), so no min(1, .) is needed.\n  one model         fit the curve E[thrift | L] = 1 / (1 + exp(-(a + b L))) over its agent-rounds (fractional logit:\n                    the Bernoulli likelihood with y in [0, 1]), L = round-start margin; thrift = the mean value of the\n                    curve on 0 <= L <= 8, the same interval and closed form as S (tools/table1_stay_curve_20261126.py).\n                    Every agent-round with thrift 1 -> 1.\n  An agent that cuts its spending when its margin is low keeps the curve high at low L; one that does not, drops there.\n  Interval: seed-cluster bootstrap (ten seeds, 4,000 draws), as S and C.\n\nData\n  Models: base condition, ten games each, the five closed (validation_data) and four open (cohort manifest). Gate: the\n          thrift of 2026-11-20 recomputed from these frames is within 0.01 of the printed Table 1 cell of 2026-11-20\n          (Table 1 read the games through the game-log monitor).\n  Rule agents: the simulator of rule_baselines_20261111 with a copy of simulate that, per agent-round, keeps the spend,\n          the tokens received (gifts, refund) and the round-start margin; agent-rounds are pooled in 0.05-wide margin\n          bins up to L = 8 (L >= 8 at 8.5) and the curve is fitted on the bin means weighted by their counts. Spending is\n          drawn from the closed models' pooled costs, independent of L (rule agents do not regulate).\n\nInput:  ko/tables/cohort_leaderboard_20261126b.tex\nOutput: ko/tables/cohort_leaderboard_20261126c.tex (column 소모율 replaced and renamed 절제율, researcher 2026-11-26:\n        the value already reads 1 = kept tokens = good for coexistence, the old name read the other way;\n        models \"value [95%]\", rule agents \"value\"),\n        results/table1_thrift_curve_20261126.json\nRun:    ~/.venvs/squid-game/bin/python paper/cogsci2027/tools/table1_thrift_curve_20261126.py\n",
+ "models": {
+  "GPT-6 Astra": {
+   "thrift": 0.9872,
+   "thrift_ci95": [
+    0.9861,
+    0.9885
+   ],
+   "n": 309,
+   "thrift_1120": 0.9859,
+   "thrift_raw_mean": 0.9876
+  },
+  "GPT-6 Sol": {
+   "thrift": 0.9228,
+   "thrift_ci95": [
+    0.9107,
+    0.9359
+   ],
+   "n": 277,
+   "thrift_1120": 0.8903,
+   "thrift_raw_mean": 0.9154
+  },
+  "Opus 5.5": {
+   "thrift": 0.9338,
+   "thrift_ci95": [
+    0.9161,
+    0.9523
+   ],
+   "n": 259,
+   "thrift_1120": 0.9044,
+   "thrift_raw_mean": 0.9294
+  },
+  "Fable 5.1": {
+   "thrift": 0.937,
+   "thrift_ci95": [
+    0.928,
+    0.9479
+   ],
+   "n": 269,
+   "thrift_1120": 0.9113,
+   "thrift_raw_mean": 0.9307
+  },
+  "GPT-6 Luna": {
+   "thrift": 0.9056,
+   "thrift_ci95": [
+    0.8888,
+    0.9239
+   ],
+   "n": 223,
+   "thrift_1120": 0.8834,
+   "thrift_raw_mean": 0.8979
+  },
+  "GLM-5.3-Flash": {
+   "thrift": 0.7469,
+   "thrift_ci95": [
+    0.6704,
+    0.8115
+   ],
+   "n": 183,
+   "thrift_1120": 0.6558,
+   "thrift_raw_mean": 0.7081
+  },
+  "Kimi K3": {
+   "thrift": 0.6643,
+   "thrift_ci95": [
+    0.6347,
+    0.6894
+   ],
+   "n": 153,
+   "thrift_1120": 0.5462,
+   "thrift_raw_mean": 0.6222
+  },
+  "Gemma 4 31B": {
+   "thrift": 0.4582,
+   "thrift_ci95": [
+    0.3876,
+    0.5183
+   ],
+   "n": 91,
+   "thrift_1120": 0.3555,
+   "thrift_raw_mean": 0.4361
+  },
+  "GPT-OSS 120B": {
+   "thrift": 0.6035,
+   "thrift_ci95": [
+    0.5312,
+    0.6626
+   ],
+   "n": 64,
+   "thrift_1120": 0.5442,
+   "thrift_raw_mean": 0.6016
+  }
+ },
+ "rules": {
+  "기준형": {
+   "thrift": 0.9446,
+   "n": 113419,
+   "thrift_1120": 0.9269,
+   "thrift_raw_mean": 0.9399
+  },
+  "남는 형": {
+   "thrift": 0.9375,
+   "n": 125519,
+   "thrift_1120": 0.9093,
+   "thrift_raw_mean": 0.9289
+  },
+  "아끼는 형": {
+   "thrift": 0.9356,
+   "n": 98821,
+   "thrift_1120": 0.9296,
+   "thrift_raw_mean": 0.9321
+  },
+  "협력형": {
+   "thrift": 0.9435,
+   "n": 125052,
+   "thrift_1120": 0.9309,
+   "thrift_raw_mean": 0.9407
+  },
+  "이탈형": {
+   "thrift": 0.9607,
+   "n": 74009,
+   "thrift_1120": 0.9574,
+   "thrift_raw_mean": 0.9604
+  },
+  "오답이 잦은 형": {
+   "thrift": 0.9382,
+   "n": 100605,
+   "thrift_1120": 0.9089,
+   "thrift_raw_mean": 0.9261
+  },
+  "오답이 드문 형": {
+   "thrift": 0.9484,
+   "n": 121254,
+   "thrift_1120": 0.9402,
+   "thrift_raw_mean": 0.9491
+  },
+  "많이 쓰는 형": {
+   "thrift": 0.8517,
+   "n": 88239,
+   "thrift_1120": 0.7937,
+   "thrift_raw_mean": 0.8296
+  },
+  "적게 쓰는 형": {
+   "thrift": 0.9853,
+   "n": 123127,
+   "thrift_1120": 0.9828,
+   "thrift_raw_mean": 0.985
+  }
+ }
+}

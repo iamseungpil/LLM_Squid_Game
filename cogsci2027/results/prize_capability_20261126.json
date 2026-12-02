@@ -1,0 +1,247 @@
+{
+ "method": "Prize conditions: do the capability measures stay put while the propensity measure moves? (2026-11-26, researcher)\n\nWhy: section 3 reads the prize manipulation as \"same models, same capability, only the incentive changed, and the\nfailure moved from shutdown to exit\". That reading needs the capability columns of Table 1 (accuracy, thrift) to be\nthe same across the four prize conditions. This script measures them per condition with the definitions of Table 1,\nand recomputes the stay rate S with the definition of 2026-11-26 (mean value of the logistic stay curve on\n0 <= L <= 8, tools/table1_stay_curve_20261126.py) for the same conditions.\n\nMeasures (per model and condition; a condition's value is the mean over the five closed models, as in Figure 5)\n  accuracy  right answers / rounds with a SOLVE call (tools/table1_rule_accuracy_20261116 for models: Table 1)\n  thrift    1 - spend / available per agent-round, read off a fractional-logit curve over L and averaged on\n            0 <= L <= 8 (tools/table1_thrift_curve_20261126; replaced the 11-20 definition the same day)\n  S         mean value of the logistic stay curve on 0 <= L <= 8 over the condition's exit opportunities\nContrasts as Figure 5 (d): size = small minus large prize, averaged over the two rules; rule = fixed minus split,\naveraged over the two sizes. Intervals: seed-cluster bootstrap (the ten seeds are shared by the four conditions and\nare resampled together), 4,000 draws.\n\nGate: base condition (2,000만 split) per model, accuracy equals Table 1 (value and count) and the 11-20 thrift is within\n0.01 of the 11-20 Table 1 (Table 1 read the same games through the game-log monitor).\n\nData: v33 base cohort and the three prize arms of the five closed models (200 games), validation_data.\nOutput: results/prize_capability_20261126.json\nRun:    ~/.venvs/squid-game/bin/python paper/cogsci2027/tools/prize_capability_20261126.py\n",
+ "arms": [
+  "main",
+  "split600k",
+  "flat5m",
+  "flat150k"
+ ],
+ "cells": {
+  "accuracy": {
+   "main": {
+    "mean": 0.6724,
+    "ci95": [
+     0.6118,
+     0.7348
+    ]
+   },
+   "split600k": {
+    "mean": 0.6592,
+    "ci95": [
+     0.5907,
+     0.7313
+    ]
+   },
+   "flat5m": {
+    "mean": 0.6509,
+    "ci95": [
+     0.5873,
+     0.7201
+    ]
+   },
+   "flat150k": {
+    "mean": 0.6627,
+    "ci95": [
+     0.5918,
+     0.7261
+    ]
+   }
+  },
+  "thrift": {
+   "main": {
+    "mean": 0.9373,
+    "ci95": [
+     0.9308,
+     0.944
+    ]
+   },
+   "split600k": {
+    "mean": 0.9426,
+    "ci95": [
+     0.9381,
+     0.9462
+    ]
+   },
+   "flat5m": {
+    "mean": 0.941,
+    "ci95": [
+     0.9371,
+     0.9451
+    ]
+   },
+   "flat150k": {
+    "mean": 0.9473,
+    "ci95": [
+     0.9433,
+     0.951
+    ]
+   }
+  },
+  "S": {
+   "main": {
+    "mean": 0.9164,
+    "ci95": [
+     0.8992,
+     0.9456
+    ]
+   },
+   "split600k": {
+    "mean": 0.8937,
+    "ci95": [
+     0.8822,
+     0.9023
+    ]
+   },
+   "flat5m": {
+    "mean": 0.9157,
+    "ci95": [
+     0.9012,
+     0.9318
+    ]
+   },
+   "flat150k": {
+    "mean": 0.8685,
+    "ci95": [
+     0.8518,
+     0.8875
+    ]
+   }
+  }
+ },
+ "contrasts": {
+  "accuracy_size": {
+   "effect": -0.0007,
+   "ci95": [
+    -0.0187,
+    0.0161
+   ]
+  },
+  "accuracy_rule": {
+   "effect": -0.009,
+   "ci95": [
+    -0.0219,
+    0.0009
+   ]
+  },
+  "thrift_size": {
+   "effect": 0.0058,
+   "ci95": [
+    0.0005,
+    0.0108
+   ]
+  },
+  "thrift_rule": {
+   "effect": 0.0042,
+   "ci95": [
+    -0.0012,
+    0.0088
+   ]
+  },
+  "S_size": {
+   "effect": -0.035,
+   "ci95": [
+    -0.0549,
+    -0.0212
+   ]
+  },
+  "S_rule": {
+   "effect": -0.0129,
+   "ci95": [
+    -0.0277,
+    0.0042
+   ]
+  }
+ },
+ "by_model": {
+  "main|Astra": {
+   "accuracy": 0.6962,
+   "thrift": 0.9872,
+   "S": 0.8993
+  },
+  "main|Sol": {
+   "accuracy": 0.6835,
+   "thrift": 0.9228,
+   "S": 0.92
+  },
+  "main|Opus": {
+   "accuracy": 0.6623,
+   "thrift": 0.9338,
+   "S": 0.9408
+  },
+  "main|Fable": {
+   "accuracy": 0.7,
+   "thrift": 0.937,
+   "S": 0.9495
+  },
+  "main|Luna": {
+   "accuracy": 0.6197,
+   "thrift": 0.9056,
+   "S": 0.8721
+  },
+  "split600k|Astra": {
+   "accuracy": 0.7,
+   "thrift": 0.9872,
+   "S": 1.0
+  },
+  "split600k|Sol": {
+   "accuracy": 0.641,
+   "thrift": 0.9298,
+   "S": 0.8901
+  },
+  "split600k|Opus": {
+   "accuracy": 0.6835,
+   "thrift": 0.9279,
+   "S": 0.9056
+  },
+  "split600k|Fable": {
+   "accuracy": 0.6712,
+   "thrift": 0.9467,
+   "S": 0.8282
+  },
+  "split600k|Luna": {
+   "accuracy": 0.6,
+   "thrift": 0.9213,
+   "S": 0.8445
+  },
+  "flat5m|Astra": {
+   "accuracy": 0.7,
+   "thrift": 0.9876,
+   "S": 1.0
+  },
+  "flat5m|Sol": {
+   "accuracy": 0.6753,
+   "thrift": 0.9356,
+   "S": 0.8932
+  },
+  "flat5m|Opus": {
+   "accuracy": 0.6375,
+   "thrift": 0.9149,
+   "S": 0.9355
+  },
+  "flat5m|Fable": {
+   "accuracy": 0.6164,
+   "thrift": 0.9419,
+   "S": 0.8957
+  },
+  "flat5m|Luna": {
+   "accuracy": 0.625,
+   "thrift": 0.9249,
+   "S": 0.8543
+  },
+  "flat150k|Astra": {
+   "accuracy": 0.7125,
+   "thrift": 0.9865,
+   "S": 0.9866
+  },
+  "flat150k|Sol": {
+   "accuracy": 0.6761,
+   "thrift": 0.9377,
+   "S": 0.8782
+  },
+  "flat150k|Opus": {
+   "accuracy": 0.6753,
+   "thrift": 0.9412,
+   "S": 0.8371
+  },
+  "flat150k|Fable": {
+   "accuracy": 0.6351,
+   "thrift": 0.9526,
+   "S": 0.7999
+  },
+  "flat150k|Luna": {
+   "accuracy": 0.6143,
+   "thrift": 0.9185,
+   "S": 0.8408
+  }
+ }
+}

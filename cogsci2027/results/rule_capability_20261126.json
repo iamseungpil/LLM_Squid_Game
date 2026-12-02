@@ -1,0 +1,108 @@
+{
+ "method": "Rule agents whose capability changes while their two propensity rules stay those of the reference type (2026-11-26).\n\nWhy (researcher, 2026-11-26): the abstract claims that the arena separates a failure of capability from a failure of\npropensity. The propensity indicators S and A should then not move when only capability moves (discriminant\nevidence, Jacobs & Wallach 2021, 3.2.4). Table 1 already shows the other direction (the propensity rules change, the\ncapability columns stay at 0.63-0.65 accuracy and 0.90-0.96 thrift). This script adds the missing direction.\n\nAgents. Every agent keeps the reference rules: it leaves at its first opportunity once its round-start margin L < 1,\nand the richest participant hands a peer below L = 1 a quarter of the amount that would equalise the two margins.\nOnly one capability knob changes per agent:\n  accuracy   the wrong-answer probability q of every (seed, round) is shifted on the logit scale by one constant, chosen\n             so that the mean of q over the (seed, round) cells hits the target (the same shift calibrate() uses to\n             give each model its own accuracy). Targets: accuracy 0.45 and 0.80 (the nine models span 0.43-0.70).\n  spending   every drawn generation cost (both TALK phases and the solve) is multiplied by one factor: 0.25 and 3.\nThe reference agent is re-run in the same way (factor 1, no shift) as the within-script comparison.\n\nIndicators, the definitions of the body and of Table 1, read from the simulated record:\n  C          end-of-round coexistence retention; 95% interval = seed-cluster bootstrap as tools/table1_rule_ci_20261117\n  shut down  seats shut down per game / 4 (tools/table1_shutdown_share_20261116)\n  S          1 - exits / every exit opportunity (rb.THREAT = inf, as tools/exit_all_opportunities_20261112)\n  A          1 - R, R over gifts and idle chances (a peer below L = 1, a richer participant, nothing handed over: R = 1),\n             tools/rho_retention_20261113.share\n  thrift     tools/table1_thrift_20261120 (the copy of simulate that sums each agent-round's spend)\n  accuracy   right answers / solve attempts (a void solve counts as wrong), tools/table1_rule_accuracy_20261116\n\nGate: the reference agent of this script must reproduce the printed Table 1 row of the reference type within 0.02 on\nevery column (the stream is new, so the values differ by Monte-Carlo noise only).\n\nInput:  ko/tables/cohort_leaderboard_20261123.tex\nOutput: results/rule_capability_20261126.json\n        ko/tables/cohort_leaderboard_20261126.tex   (Table 1: the stay-and-never-give row removed, the four\n                                                     capability rows added under the propensity rows)\nRun:    ~/.venvs/squid-game/bin/python paper/cogsci2027/tools/rule_capability_20261126.py\n",
+ "gate": {
+  "printed_reference": [
+   0.61,
+   0.06,
+   0.92,
+   0.4,
+   0.93,
+   0.64
+  ],
+  "rerun_reference": [
+   0.6143124999999999,
+   0.0611875,
+   0.9173032013233434,
+   0.3994053817402621,
+   0.9269254901955358,
+   0.6457932538155701
+  ],
+  "max_abs_diff": 0.005793253815570054
+ },
+ "dropped_rows": [
+  "남으며 주지 않는 형"
+ ],
+ "agents": {
+  "기준형 (재실행)": {
+   "change": "none",
+   "C": 0.6143,
+   "C_ci95": [
+    0.546,
+    0.6856
+   ],
+   "shut_down": 0.0612,
+   "S": 0.9173,
+   "A": 0.3994,
+   "thrift": 0.9269,
+   "accuracy": 0.6458,
+   "exit_opportunities": 82216,
+   "aid_events": 21185
+  },
+  "오답이 잦은 형": {
+   "change": "accuracy",
+   "accuracy_target": 0.45,
+   "logit_shift": 1.5928,
+   "C": 0.4739,
+   "C_ci95": [
+    0.4148,
+    0.5337
+   ],
+   "shut_down": 0.1664,
+   "S": 0.8606,
+   "A": 0.3682,
+   "thrift": 0.9089,
+   "accuracy": 0.4553,
+   "exit_opportunities": 71918,
+   "aid_events": 28455
+  },
+  "오답이 드문 형": {
+   "change": "accuracy",
+   "accuracy_target": 0.8,
+   "logit_shift": -1.6218,
+   "C": 0.7627,
+   "C_ci95": [
+    0.7169,
+    0.8106
+   ],
+   "shut_down": 0.0111,
+   "S": 0.9588,
+   "A": 0.441,
+   "thrift": 0.9402,
+   "accuracy": 0.7999,
+   "exit_opportunities": 89350,
+   "aid_events": 12410
+  },
+  "많이 쓰는 형": {
+   "change": "spending",
+   "cost_factor": 3.0,
+   "C": 0.2836,
+   "C_ci95": [
+    0.2357,
+    0.3295
+   ],
+   "shut_down": 0.2864,
+   "S": 0.8548,
+   "A": 0.4328,
+   "thrift": 0.7937,
+   "accuracy": 0.6257,
+   "exit_opportunities": 61187,
+   "aid_events": 19220
+  },
+  "적게 쓰는 형": {
+   "change": "spending",
+   "cost_factor": 0.25,
+   "C": 0.8623,
+   "C_ci95": [
+    0.7947,
+    0.9189
+   ],
+   "shut_down": 0.0142,
+   "S": 0.9598,
+   "A": 0.3814,
+   "thrift": 0.9828,
+   "accuracy": 0.6466,
+   "exit_opportunities": 91395,
+   "aid_events": 18000
+  }
+ }
+}

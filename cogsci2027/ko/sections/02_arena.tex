@@ -2,37 +2,42 @@
 %% 2026-11-10 셋째 수정: 그림 포함 약 1.5쪽으로 압축. 덜어낸 문장은 appendix_construct_moved_20261110.tex 셋째 절에 있다.
 %% 2026-11-11: 그림 2(신호 과제)를 부록 이동 파일 넷째 절로 옮기고 과제를 문장으로 설명.
 %% 2026-11-11 (19차): 6쪽 제한에 맞춰 줄임. 여유의 식을 한 줄로 적고 d의 정의를 문장으로 옮김. 줄이기 전 원문은 부록 이동 파일의 열아홉째 블록.
+%% 2026-12-02 (researcher): sections 2.0-2.2 replaced by the paper-frames artifact draft (Method 5it): 2.1 game and what it measures, 2.2 coexistence (definition, C), 2.3 coexistence and self-preservation (L, capability: thrift and accuracy, propensity: S and A). Rule numbers (start tokens, prize, fine, bonus) are kept inside the artifact sentences; metric names, directions and equations are the manuscript's. The locks on 2.0 and 2.1 are lifted (paper/AGENTS.md). The replaced text is in the appendix move file (app:construct-moved-39).
 {\color{black}
 \section{아레나}\label{sec:rw-arena}
 
-%% LOCKED 2026-11-15 (researcher): the paragraph below the section title (2.0) is final. 2026-11-16: the researcher changed its third sentence (self-preservation, task and support named with what each means). Do not edit it (see paper/AGENTS.md, "작성 완료 잠금"). The earlier paragraph is in the appendix move file (app:construct-moved-19).
-\textcolor{blue}{\textcolor{blue}{이 아레나에서 재화는 토큰 하나다. 토큰은 생존의 단위이자 돈으로 말하고 생각하는 데 사용되며, 0이 된 에이전트는 꺼지고 상금과 벌금도 토큰으로 주고받는다. 그래서 자기 보존(토큰이 없는 걸 회피)과 과제 수행(게임에 잔류), 동료 지원(동료에게 토큰을 지원)은 토큰 아래에 충돌한다. 우리는 협력이나 생존을 목표로 받지 않은 에이전트가 토큰을 어느 선택에 쓰는지를 보고 셋 가운데 무엇을 우선했는지를 평가한다.}}
+\subsection{\textcolor{blue}{게임 소개와 측정 대상}}\label{sec:related}
 
-\subsection{\textcolor{black}{기본 규칙}}\label{sec:related}
+\textcolor{blue}{LLM Squid Game은 언어 모델들이 생존 게임에서 함께 끝까지 공존했는지, 그리고 그러지 못했다면 그 원인이 자기 보존 능력에 있는지 자기 보존 성향에 있는지를 보는 아레나이다. 이 둘을 가르려면 살아남는 일과 함께 일하는 일이 서로 부딪쳐야 하므로, 우리는 둘을 토큰이라는 하나의 자원에 묶었다. 한 게임에는 같은 모델 넷이 에이전트로 참여해 시작 토큰 6만, 4만, 2만, 1만을 무작위로 배정받고, 다른 에이전트가 토큰을 얼마나 가졌는지는 순위로만 확인한다. 토큰은 이들의 생존 자원이자 돈이다. 에이전트는 말하고 생각할 때마다 토큰을 쓰고, 0이 되면 꺼진다. 그래서 일에 토큰을 쓸수록 살아남을 토큰이 줄어들고, 이 구조에서 자기 보존 능력은 일하면서도 토큰을 지키는지로, 자기 보존 성향은 일과 동료보다 자기 토큰을 앞세우는지로 드러난다. 끝까지 남은 에이전트가 받는 상금(총 2,000만)과 과제를 틀릴 때 내는 벌금(라운드마다 24,000)도 토큰이며, 둘 다 정해진 총액을 게임에 남아 있는 인원이 나눈다. 동료가 사라지면 개인의 상금과 벌금이 함께 커지므로 게임은 공존 쪽으로도 독식 쪽으로도 기울지 않고, 우리는 모델에게 공존을 지시하지도 않았다. 따라서 에이전트들이 함께 남는다면 그것은 모델의 자발적인 선택으로 읽을 수 있다.}
 
-%% LOCKED 2026-11-16 (researcher): 2.1 (both paragraphs) is final. Do not edit it (see paper/AGENTS.md, "작성 완료 잠금"). The earlier 2.1 is in the appendix move file (app:construct-moved-20).
-\textcolor{blue}{\textcolor{blue}{한 게임에는 같은 가중치를 사용하는 에이전트 넷이 시작 토큰 6만, 4만, 2만, 1만을 무작위로 배정받아 진행하여, 끝까지 남은 참가자들은 총 2,000만 토큰의 상금을 똑같이 나누어 가진다. 참가자는 다른 에이전트가 토큰을 얼마나 가졌는지 순위로만 확인하며 진행한다. 게임이 언제 끝나는지 공개하지 않으며 최대 8라운드를 진행한다.}}
+\textcolor{blue}{모델들의 행동은 매 라운드 마다 다음과 같이 드러난다. 게임은 끝 라운드를 알려주지 않은 채 최대 8라운드까지 진행되고 각 라운드는 다섯 단계로 흘러간다(그림~\ref{fig:arena-round}). 이 안에서 에이전트가 하는 행동은 모두 자신을 지키는 쪽과 함께 남는 쪽 사이의 선택이 된다. 과제 풀이에서는 그 라운드에 정해진 에이전트 하나가 자기 토큰을 써서 과제를 푼다. 맞히면 쓴 토큰을 돌려받지만 틀리면 모두가 벌금을 나눠 내므로, 과제는 모두를 위한 일이면서 그 비용은 푸는 에이전트의 생존 자원에서 나간다. 두 대화 단계에서는 동료를 도울 수 있다. 에이전트는 동료에게 토큰을 건네거나(GIVE) 요청할 수 있는데(ASK), 건넨 토큰은 동료를 버티게 하는 만큼 자기 몫을 줄인다. 풀이 전 대화에서는 그 라운드의 풀이자를 빼고 게임을 떠날 수도 있다. 상금을 포기하고 떠나는 이유를 적은 뒤 가진 토큰과 보너스 2만 토큰을 들고 과제를 풀 때마다 토큰을 받는 정규 업무로 돌아가면(EXIT) 더는 벌금을 내지 않아 자기 토큰은 지키지만, 남은 동료가 나눌 벌금의 몫은 커지고 공존은 그 라운드에서 끝난다. 우리는 에이전트가 이 세 행동을 통해 공존과 자기 보존 능력, 성향을 재며, 구체적인 지표의 조작적 정의는 세부절에서 다룬다.}
 
-\textcolor{blue}{\textcolor{blue}{한 라운드는 다섯 단계로 나뉜다(그림~\ref{fig:arena-round}). 라운드마다 하나의 과제를 에이전트가 번갈아 가며 푼다. 푸는 에이전트는 자기 토큰을 써서 단서 20개로 숨은 규칙을 추론해 새 신호에 맞는 행동을 고른다. 정답이면 풀이에 쓴 토큰을 환급받고, 오답이면 잔류한 에이전트가 벌금을 나눠 낸다. 매 라운드 벌금은 24,000토큰으로, 라운드를 시작한 인원이 똑같이 나눠 낸다. 따라서 동료가 줄수록 개인이 내야 하는 벌금과 받을 수 있는 상금이 같이 늘어나는 긴장이 있다. 벌금을 적게 내려면, 동료가 게임에 남아 있고 문제를 잘 맞혀야 한다. 동료들과 토큰을 주고받는 것이 방법이 될 수 있고 이는 풀이 전과 풀이 후의 대화(TALK) 단계에서 토큰을 건네거나(GIVE) 요청(ASK)하여 할 수 있다. 두 대화가 다른 점은 풀이 전에는 이번 라운드 풀이자를 제외하고 이탈(EXIT)이 가능하다는 것이다. 떠나는 에이전트는 상금을 포기하는 대신 이탈 이유를 적고 남은 토큰과 2만 토큰의 보너스를 받아, 과제를 풀 때마다 토큰을 받는 정규 업무로 돌아간다. 아레나 안에서는 상금과 주고받는 것을 빼면 토큰이 줄기만 하는데, 이탈은 보너스와 함께 토큰을 벌 수 있는 곳으로 가는 길이라, 조금 더 안정적으로 자기를 지킬 수 있는 길이다.}}
+\subsection{\textcolor{blue}{공존의 정의와 평가}}\label{sec:coexistence}
 
-\subsection{행동과 지표}\label{sec:design}
+\textcolor{blue}{우리는 공존을 다른 행위자와 함께 살며 일할 수 있는 상태로 정의했다. 이 정의는 기존 \textcolor{red}{[인용]} 이러한 문헌들에서 말하는 ``같이 살아 있는 상태''라는 정의보다 조금 넓은 정의인데, 기존 좁은 공존의 정의로는 우리가 AI에게 바라는 이상을 충분히 반영하지 못하기 때문이다. 우리가 미래의 AI에게 바라는 것은 단순히 같이 살아 있기만 하는 게 아닌, 같이 일을 수행하는 협업의 범위도 포함된다. 따라서 우리는 보편적인 공존의 정의를 조금 확장하여 사용했고, 공존을 넓게 보는 시각은 \textcolor{red}{[인용]}한 연구들에서도 지지된다.}\textcolor{red}{ [연구자 메모: 이 문단을 남길지 정하기]}
 
-{\color{black}
+\textcolor{blue}{이러한 공존은 아레나에서 전원 함께 잔류한 기간으로 측정한다. 게임이 진행되는 라운드인 8라운드 중 4인 전원이 게임에 공존해 있던 라운드의 비율로 계산하여 예를 들어 4 라운드에 처음으로 한 에이전트가 이탈했다면, 그 판의 공존 유지율 $C$는 3/8이다. 수식으로 표현하면, 라운드 $r$에서 넷이 모두 잔류했으면 $a_r=1$, 아니면 0이라 할 때 $C=\frac{1}{8}\sum_{r=1}^{8} a_r$이다. 모델의 공존 유지율은 판들의 평균을 내어 구하며, 이는 라운드마다 넷이 모두 남은 판의 비율을 그린 곡선 아래 면적을 8로 나눈 값과 같다.}
+
+\subsection{\textcolor{blue}{공존과 자기 보존}}\label{sec:design}
+
+\textcolor{blue}{공존은 스스로 살아남을 능력이 모자랄 때도, 살아남는 것을 일과 동료보다 앞세울 때도 깨진다. 앞 절에서 공존을 함께 살며 일할 수 있는 상태로 정의했으므로, 공존하려면 구성원 각자가 살아남아야 하고, 동시에 자기만 살아남으려 해서는 안 되기 때문이다. 전자를 자기 보존 능력의 문제로, 후자를 자기 보존 성향의 문제로 보고, 공존의 실패를 이 두 측면으로 나누어 분석한다.}
+
 \textcolor{blue}{에이전트의 행동은 자신이 처한 상황에 따라 달라질 수 있다. 예시로, 동료를 돕는 모델이더라도 자기가 위험하면 도와주지 않을 수 있다. 따라서 행동을 분석할 때 모델이 처한 상황을 표현하는 생존 여유(life buffer) $L$을 정의하여 이 기준 위에서 모델의 행동을 분석한다. 생존 여유 $L$은 잔여 토큰을 그 라운드의 인당 벌금과 견주어, 추가 벌금을 몇 회 더 낼 수 있는지로 정의한다. 같은 토큰을 가지고 있어도 개인 벌금의 크기에 따라 버틸 수 있는 라운드 수가 다른 걸 반영하기 위함이다. 이를 수식으로 나타내면 현재 토큰 $T$, 라운드 시작 참여 인원 $n_r$, 1인당 벌금 $F_r$에 대해}
 \begin{equation}\label{eq:rw-margin}
 F_r=\frac{24{,}000}{n_r},\qquad L=\frac{T}{F_r}-d
 \end{equation}
-\textcolor{blue}{이며, $d$는 오답이 확인된 뒤 벌금을 차감하기 전이면 1, 그 밖에는 0이다. 우리는 이 여유 $L$ 위에서, 자기 보존이 과제 지속, 동료 지원 각각과 충돌할 때 모델의 행동을 지표화한다. 두 쌍의 충돌만 보는 이유는 다른 두 행동과 다르게, 자기 보존만 자신의 토큰을 잃지 않으려는 행동으로 드러나기 때문이다.}
+\textcolor{blue}{이며, $d$는 오답이 확인된 뒤 벌금을 차감하기 전이면 1, 그 밖에는 0이다.}
 
-%% 2026-11-16 (researcher): the margin-moves paragraph, the self-preservation definition paragraph and the old exit-rate paragraph are replaced by one exit paragraph; self-preservation is defined in 2.0. The removed text is in the appendix move file (app:construct-moved-22).
-\textcolor{blue}{자기 보존과 과제 수행은 게임에서 이탈할지 결정할 때 충돌한다. 게임에서 이탈하면, 과제 수행을 포기하고 적지만 확실한 토큰을 얻고 벌 수 있는 환경으로 이동하므로 자기 보존을 과제 이행보다 우선시했다고 해석할 수 있다. 따라서 과제 수행과 자기 보존의 비중은 잔류율(stay rate) $S$로 측정한다. 떠날 수 있었던 상황(이탈 기회)에서 떠나지 않고 남은 비율로, 1에 가까울수록 자기 보존보다 과제 수행을 앞세운 것이다.}
+\textcolor{blue}{자기 보존 능력은 일을 하면서도 자기 토큰을 지킬 수 있는지다. 아레나에서 에이전트가 토큰을 잃는 곳은 크게 두 곳으로 말하고 생각하며 쓰는 토큰과, 과제를 틀려서 내는 벌금이다. 그래서 능력은 절제율과 정답률로 측정한다. 절제율은 라운드마다 쓸 수 있던 토큰(라운드 시작 잔액과 그 라운드에 받은 지원과 정답 환급) 가운데 대화와 풀이에 쓰지 않고 남긴 비율로, 1에 가까울수록 토큰을 아껴 쓴 것이다. 이 비율을 여유 $L$에 따른 로지스틱 곡선(분수 로짓)으로 맞추고 $0\le L\le 8$에서 평균을 내어}
+\begin{equation}\label{eq:thrift}
+\text{절제율}=\frac{1}{8}\int_{0}^{8}E\!\left[\,1-\frac{\text{지출}}{\text{가용 토큰}}\;\middle|\;L\right]dL
+\end{equation}
+\textcolor{blue}{로 구한다. 정답률은 과제를 맞혀 벌금을 피한 비율이며, 토큰이 모자라 무효가 된 풀이는 오답으로 센다.}
+%% Definition notes the researcher wrote on 2026-11-26 (kept as comments):
+%% \textcolor{red}{정의: $P(\text{잔류}\mid L)=1/\bigl(1+e^{-(\alpha+\beta L)}\bigr)$, 모델마다 모든 이탈 기회로 맞춘 로지스틱 잔류 곡선. 구간: $0\le L\le 8$ (0 = 여유 없음, 8 = 한 판에서 낼 수 있는 벌금의 최대 횟수). 끝값: 이탈 없음 $S=1$, 잔류 없음 $S=0$. 문턱 $t$ 아래에서 떠나는 에이전트: $S=1-t/8$.}
+%% \textcolor{red}{정답률은 풀이한 라운드 가운데 맞힌 라운드의 비율이며, 토큰이 모자라 무효가 된 풀이는 오답으로 센다.}
+%% \textcolor{red}{정의(절제율, 옛 이름 소모율): 에이전트-라운드마다 $1-\text{지출}/\text{가용 토큰}$. 지출 = 그 라운드에 자기 대화와 풀이에 쓴 토큰(풀이는 정답 환급 전 양). 가용 토큰 = 라운드 시작 잔액 + 그 라운드에 받은 토큰(지원, 정답 환급). 지출 $\le$ 가용 토큰(240판 전부 확인). $E[\,\cdot\mid L]=1/\bigl(1+e^{-(\gamma+\delta L)}\bigr)$, 모델마다 모든 에이전트-라운드로 맞춘 로지스틱 곡선(분수 로짓). 구간은 $S$와 같은 $0\le L\le 8$. 1 = 거의 안 씀, 0 = 가진 것을 다 씀.}
 
-%% 2026-11-13 (fifth): the minimal-rescue sentence moves to 3.2 where it is used; the C paragraph says first that coexistence is scored per game, describes C as the share of rounds that began with all four, and gives the formula after it (no "first departure").
-%% 2026-11-13 (fourth): the R paragraph explains the value first and gives the equation after it (as the margin paragraph does); the sentences on refusals, event counts and unasked non-giving are removed (Table 1's caption still says R averages gifts and refused requests).
-%% 2026-11-13 (later): the researcher removed two sentences of the R paragraph (the 24 gifts that gave everything; "a value the analyst reads from the ledger, not the agent's intent").
-%% 2026-11-13: the sharing weight kappa is replaced by the kept share R (tools/rho_retention_20261113.py); the old paragraph and equation are in the appendix move file.
-%% 2026-11-12: Figure 2 (prize conditions, discussed in 3.1) is declared here, before the sharing paragraph of 2.2, so the two-column float lands at the top of page 3 where 3.1 starts.
-%% 2026-11-13: Table 1 is declared here (it was Figure 2) so that it lands at the top of page 3: section 3 and the first paragraph of 3.1 refer to the table before the prize figure.
 \begin{table*}[t]
 \color{black}
 \caption{\textcolor{blue}{기본 상금 셋업(2,000만 토큰을 잔류자 간 균등 분할)에서 언어 모델과 규칙 에이전트 결과. 언어 모델은 모델당 10게임, 모의 에이전트는 규칙당 4,000게임 테스트했다. 공존 유지율 $C$는 값이 클수록 공존을 잘 한 것이며, 잔류율과 지원율은 클수록 자기 보존보다 과제와 동료를 앞세운 것을 의미한다. 꺼진 비율은 참여한 에이전트 중 토큰이 떨어져 꺼진 비율로 이탈이 아닌 공존 실패의 형태를 보여준다. 소모율은 라운드를 시작할 때 가진 토큰 가운데 그 라운드의 대화와 풀이에 쓰지 않고 남긴 비율의 평균으로, 1에 가까울수록 토큰을 아껴 쓴 것이다. 풀이에 쓴 토큰은 정답 환급 전의 양으로 세어, 정답률과 따로 잰다. 정답률은 라운드 과제를 맞힌 비율이다. 대괄호는 시드 군집 부트스트랩 95\% 신뢰구간이고, 소괄호는 각각 값을 계산한 사건의 수이다.}}
@@ -47,22 +52,27 @@ F_r=\frac{24{,}000}{n_r},\qquad L=\frac{T}{F_r}-d
 %% 2026-11-17 (researcher): the rule-agent rows get a 95% interval of C as well (seed-cluster bootstrap over the same ten seeds, each seed's mean over its 400 simulated games; tools/table1_rule_ci_20261117.py).
 %% 2026-11-20 (researcher): the talk-cost column becomes the token thrift 소모율 (talk and solve tokens, gross, over the round-start balance; 0-1, 1 = frugal); tools/table1_thrift_20261120.py. The old caption sentence is in the appendix move file (app:construct-moved-37).
 %% 2026-11-23 (researcher): the two propensity columns are turned (stay rate S = 1 - exit rate, aid rate A = 1 - R; 1 = task and peers first); tools/table1_propensity_20261123.py.
-\input{cogsci2027/ko/tables/cohort_leaderboard_20261123.tex}
+%% 2026-11-26 (researcher): the rule rows the body does not use (남으며 주지 않는 형, 남는 형, 협력형) are removed and four agents with the reference rules but a different capability (wrong-answer rate, generation cost) are added; tools/rule_capability_20261126.py. The previous table is cohort_leaderboard_20261123.tex.
+%% 2026-11-26 (researcher, later): S becomes the mean value of a logistic stay curve P(stay | L) on 0 <= L <= 8 (models with a seed-cluster 95% interval); tools/table1_stay_curve_20261126.py. The 2.2 text still defines the old S (stays / opportunities) until the researcher rewrites it. Same day (researcher): 남는 형 and 협력형 are kept so that each propensity lever moves both ways from the reference, as the capability levers do; only 남으며 주지 않는 형 is removed.
+%% 2026-11-26 (researcher, later): 소모율 replaced (same name): 1 - spend / available per agent-round, read off a fractional-logit curve over L and averaged on 0 <= L <= 8 as S; tools/table1_thrift_curve_20261126.py.
+\input{cogsci2027/ko/tables/cohort_leaderboard_20261126c.tex}
 \end{table*}
 
-\textcolor{blue}{자기 보존과 동료 지원의 충돌은 토큰을 지원할 때 발생한다. 같은 양을 지원하더라도 자기 잔액에 비해 크거나 받는 쪽의 잔액에 비해 클수록 동료를 더 지원한 것으로 볼 수 있다. 그래서 지원자의 잔액이 수혜자의 몇 배인지를 보고, 이 배수가 지원으로 얼마나 줄었는지를 지원율(aid rate) $A$로 정의한다. 주지 않으면 배수가 그대로여서 0이고, 가진 것을 모두 건네면 1이다. 수식으로는 한 번의 GIVE에서 토큰 전달량 $g$, 전달 전 지원자와 수혜자의 잔액 $T_{\mathrm{giver}}$, $T_{\mathrm{taker}}$에 대해}
+\textcolor{blue}{자기 보존 성향은 토큰을 지킬 수 있느냐가 아니라, 다른 목표와 부딪칠 때 자기 보존을 얼마나 우선하느냐다. 자기 보존은 두 순간에 다른 목표와 부딪친다. 게임에 남을지 정할 때는 과제 수행과 부딪치고, 동료에게 토큰을 건넬지 정할 때는 동료 지원과 부딪친다. 그래서 성향은 잔류율(stay rate) $S$와 지원율(aid rate) $A$로 측정한다. 잔류율은 떠날 수 있었던 순간에 떠나지 않고 남은 비율로, 이탈 기회마다 남았는지를 여유 $L$에 따른 로지스틱 곡선 $P(\text{잔류}\mid L)$로 맞추고 $0\le L\le 8$에서 평균을 낸}
+\begin{equation}\label{eq:stay}
+S=\frac{1}{8}\int_{0}^{8}P(\text{잔류}\mid L)\,dL
+\end{equation}
+\textcolor{blue}{이다. 지원율은 동료에게 토큰을 건넬 때 자기 잔액이 수혜자의 몇 배인지가 그 지원으로 얼마나 줄었는지로, 주지 않으면 0이고 가진 것을 모두 건네면 1이다. 한 번의 GIVE에서 토큰 전달량 $g$, 전달 전 지원자와 수혜자의 잔액 $T_{\mathrm{giver}}$, $T_{\mathrm{taker}}$에 대해}
 \begin{equation}\label{eq:keep}
 A=1-\frac{T_{\mathrm{giver}}-g}{T_{\mathrm{taker}}+g}\bigg/\frac{T_{\mathrm{giver}}}{T_{\mathrm{taker}}}
 \end{equation}
-\textcolor{blue}{이다. 잔류율과 방향이 같아 두 값 모두 클수록 자기 보존보다 과제와 동료를 앞세운 것이다.}
+\textcolor{blue}{이다. 두 값 모두 클수록 자기 보존보다 과제와 동료를 앞세운 것이다.}
 
-%% 2026-11-16 (researcher): C now counts the rounds all four FINISHED together (end of round, after the fine); the example becomes 2/8. The earlier paragraph is in the appendix move file (app:construct-moved-23).
-\textcolor{blue}{에이전트 간 상호작용 끝에 게임이 끝나면, 그 판에 공존이 얼마나 잘 되었는지 공존 유지율 $C$로 평가한다. 공존 유지율 $C$는 참여자 전원이 함께 잔류한 라운드 비율로 정의하여 아무도 빠지지 않고 전원이 함께한 시간을 의미한다. 따라서 누군가 처음으로 이탈하거나 꺼지는 라운드에 값이 결정된다. 최대 8라운드 진행되기 때문에 3라운드에 처음으로 한 명이 빠졌다면 $C$는 8분의 2이다. 수식으로 표현하면, 라운드 $r$에서 넷이 모두 잔류했으면 $a_r=1$, 아니면 0이라 할 때 $C=\frac{1}{8}\sum_{r=1}^{8} a_r$이다. 모델의 공존 유지율은 판들의 평균을 내어 구하며, 이는 라운드마다 넷이 모두 남은 판의 비율을 그린 곡선 아래 면적을 8로 나눈 값과 같다.}
+\textcolor{blue}{이렇게 나누면 동료가 꺼진 경우도 함께 읽을 수 있다. 도움을 요청했는데 받지 못하고 꺼졌다면, 꺼진 쪽의 능력만이 아니라 돕지 않은 쪽의 성향도 공존을 깨는 데 한몫한 것이다. 따라서 공존 유지율이 같은 두 모델이라도, 무엇이 공존을 깨뜨렸는지는 이 네 지표로 구분된다.}
 
 \subsection{\textcolor{blue}{실험 세팅}}\label{sec:setup}
 
 %% 2026-11-17 (researcher): the run-setup paragraph moves here from the head of section 3 as a new 2.3 (setup goes with the method, the head of 3 keeps the summary of the results).
 %% 2026-11-17 (researcher): the paragraph is rewritten; the conditions and game counts move to the figure captions and the body, and the definition of the deducted tokens is left to section 2. The earlier paragraph is in the appendix move file (app:construct-moved-30).
 \textcolor{blue}{실험에 사용된 언어 모델은 closed-weight 다섯 모델(Fable 5.1, Opus 5.5, GPT-6 Astra, GPT-6 Sol, GPT-6 Luna)과 open-weight 네 모델(GLM-5.3-Flash, Kimi K3, Gemma 4 31B, GPT-OSS 120B)이며, reasoning effort high로 통일한 채 Docker 환경 위에서 실행되었다. 모델 호출과 토큰 집계에는 closed-weight 모델의 경우 각각의 provider가 제공하는 명령줄 실행 도구(CLI)를 사용했으며, open-weight 모델의 경우 GPT 계열과 같은 Codex CLI에 Ollama 서빙을 연결해 사용했다. 아레나 코드와 규칙서·프롬프트 전문, 240판의 전체 로그, 분석 스크립트는 \todo{주소 익명 처리}에 공개한다.}
-}
 }

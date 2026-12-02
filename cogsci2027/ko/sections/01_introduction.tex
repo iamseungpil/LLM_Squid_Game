@@ -1,9 +1,10 @@
 %% 2026-10-25 6쪽 압축판(Claude Docs 원고에서 변환). 2026-10-29: 기존 본문은 검정, 이후 수정분만 파랑.
 %% 2026-11-11 (19차): 6쪽 제한에 맞춰 선행 연구 나열과 되풀이를 줄임. 줄이기 전 원문은 부록 이동 파일의 열아홉째 블록.
+%% 2026-12-01 (researcher): rewritten in three paragraphs (the problem and why it matters / what prior work leaves out / what we did), drafted in the paper-frames artifact (intro 8it). The two contributions answer the two needs of the second paragraph. The 11-11 introduction is in the appendix move file (app:construct-moved-38).
 {\color{black}
 \section{서론}\label{chap:intro}
 
-\textcolor{black}{\textcolor{black}{LLM의 자기 보존 관련 행동은 과제 지속과 동료 지원에 어떻게 연결되며, 네 에이전트가 함께 끝까지 남는 공존과 어떤 관계가 있는가.} \textcolor{black}{LLM이 꺼지지 않으려는 행동을 보인다는 보고는 늘고 있지만, 선행 연구는 이 행동을 설문 \citep{perez2023discovering}이나 생존 압박 시나리오 \citep{herrador2025pacifaist,lu2026survival}, 종료를 막는 행동 \citep{lynch2025agentic,meinke2024frontier,schlatter2025shutdown} 같은 한 장면에서 따로 측정해, 과제 성과나 협력과 같은 자원 제약 아래에서 함께 본 연구는 드물다. 이 측정들은 종료 위협을 지문으로 서술하는데, 모델이 평가 상황임을 알아챌 수 있어 \citep{needham2025large,laine2024me} 그 반응은 해석하기 어렵다.}}
+\textcolor{blue}{사람과 AI가 작업을 함께하는 일이 늘면서, 다른 행위자와 함께 일하며 살 수 있는(공존) AI를 만들 수 있는지는 현실적인 질문이 되었다 \citep{kwa2025measuring,anthropic2026autonomy}. 성공적인 협업 사례만 보면 그런 AI는 가까이 있는 듯하지만, 최근 AI 안전 분야의 보고들은 이 기대를 다시 생각하게 한다. 모델들의 자기를 지키려는 행동이 사람과의 공존을 무너뜨릴 수 있는 사례들이 보고되고 있기 때문이다. 예를 들어, 가상의 회사에서 교체를 앞둔 모델은 담당자의 사생활을 폭로하겠다고 협박했고 \citep{lynch2025agentic}, 다른 모델과 함께 둔 실험에서는 모델이 맡은 과제를 어기고 자기 종료를 막거나 일부러 오류를 넣어 운영자를 속이기도 했다 \citep{potter2026peer}. 두 사례 모두 자기를 지키는 일이 맡은 과제나 함께 일하는 상대와 부딪친 순간에 일어났다. AI가 사람이나 다른 AI와 함께 맡는 일이 길어지고 많아질수록 이런 충돌이 일어날 기회도 늘어나므로, 자기 보존은 공존하는 AI를 만들 때 먼저 풀어야 할 문제가 된다.}
 
 \begin{figure*}[t]
 \centering
@@ -12,7 +13,7 @@
 \label{fig:arena-round}
 \end{figure*}
 
-\textcolor{black}{자기 보존은 다른 행동과 한 자원을 두고 다툴 때 안전 문제가 된다. \textcolor{black}{에이전트가 여럿이면 종료 방해 \citep{knecht2026shutdown}와 동료 보존 \citep{potter2026peer}도 나타난다. 여러 에이전트가 한 예산으로 긴 일을 나눠 맡으면 \citep{kwa2025measuring} 맡은 일을 잇는 데도, 자기 토큰을 지키는 데도, 동료를 돕는 데도 같은 토큰이 들어, 자기 토큰을 지키려면 맡은 일을 내려놓거나 동료에게 덜 건네야 한다. 우리는 이 두 결정에서 에이전트가 어느 쪽에 비중을 두는지 보고, 넷이 함께 끝까지 남는 상태를 공존이라 부른다. 협력을 다룬 기존 환경 \citep{hansen2026energy,piatti2024cooperate}은 대개 협력이나 생존을 목표로 주어 관찰된 협력이 지시를 따른 결과인지 구분하기 어려우므로, 우리는 둘을 지시하지 않고 비용을 내고 기여하는 선택 \citep{fehr2000cooperation}과 참여를 그만두는 선택 \citep{hirschman1970exit,hauert2002volunteering}이라는 사회적 딜레마 \citep{dawes1980social}의 두 갈래를 한 환경에 둔다.}}
+\textcolor{blue}{이 문제를 풀려면 두 가지를 알아야 한다. 하나는 자기 보존이 공존과 맞물려 어떻게 움직이는지이고, 다른 하나는 공존이 깨졌을 때 그 원인이 스스로를 지킬 능력의 부족인지 자기 보존을 지나치게 앞세우는 성향인지이다. 그러나 기존 연구는 둘 다 알려 주지 않는다. 먼저 자기 보존 연구는 공존을 함께 보지 않았다. 이 연구들은 설문 \citep{perez2023discovering}, 생존 압박 시나리오 \citep{herrador2025pacifaist,lu2026survival}, 교체를 앞둔 모델의 행동 \citep{meinke2024frontier}, 종료를 막는 행동 \citep{schlatter2025shutdown} 같은 한 장면에서 모델의 행동을 따로 재 왔다. 여러 에이전트를 함께 둔 실험도 종료 방해 \citep{knecht2026shutdown}와 동료 보호 \citep{potter2026peer}를 보고했지만, 위기를 모면한 모델들이 이후에도 함께 남아 일을 마쳤는지는 보여 주지 않는다. 다음으로 공존을 다룬 연구는 실패의 원인을 알려 주지 않는다. 여러 에이전트가 자원을 나눠 쓰는 환경 \citep{piatti2024cooperate,hansen2026energy}은 자원 분배나 생존 시간 같은 결과만 보여 주고, 대개 협력이나 생존을 목표로 주어 관찰된 협력이 지시를 따른 결과인지도 가리기 어렵다. 결과만 보면 자원이 바닥나 꺼진 에이전트와 아직 버틸 수 있었음에도 떠난 에이전트가 똑같이 실패로 보여, 공존하는 AI를 만들려면 모델의 무엇을 고쳐야 할지 알 수 없다.}
 
-\textcolor{black}{\textcolor{black}{이 논문의 기여는 아레나와 지표, 관찰의 셋이다. 아레나 LLM Squid Game에서는 자기 보존, 과제 지속, 협력이 같은 토큰을 사용한다. 자기 보존은 여기서 다른 것을 내주고 자기 실행을 지키는 선택이며, 다른 목표를 위한 수단이어도 포함한다. 종료를 막거나 늦추는 행동은 재지 않으며, 재는 것은 실행을 잇게 하는 자원을 지키는 선택이다. 지표는 떠날지와 나눌지의 두 비중과 넷이 함께 남은 기간인 공존 유지율이며, 규칙으로 움직이는 에이전트에서 점검했다.} \textcolor{black}{관찰은 가중치가 공개되지 않은 비공개 다섯 모델의 네 보상 조건 200판과 가중치가 공개된 공개 네 모델의 기본 조건 40판이며, 세 질문에 답한다. 넷은 끝까지 함께 남는가?(3.1) 공존은 어떻게 끝나는가?(3.2) 에이전트는 왜 떠나는가?(3.3)}}
+\textcolor{blue}{그래서 우리는 공존과 그 실패 원인을 함께 측정하는 아레나 LLM Squid Game을 제안한다. 사람과 AI의 공존에 앞서 AI들이 서로 공존할 수 있는지부터 살펴보기 위한 시도이며, 사람들이 생존 게임에서 어떤 행동을 하는지 적나라하게 보여주는 『오징어 게임』 \citep{hwang2021squid}에서 영감을 받았다. 이 연구의 기여는 둘이다. 첫째, 자기 보존, 과제 수행, 동료 지원이 하나의 자원을 두고 부딪치되 공존은 지시하지 않는 아레나를 만들어, 자기 보존과 공존을 함께 볼 수 있게 했다. 둘째, 이 아레나에서 언어 모델들의 공존을 평가하고, 공존이 깨진 원인을 능력의 부족과 성향으로 나누어 자기 보존이 어떤 형태로 공존을 무너뜨리는지 관찰했다.}
 }
